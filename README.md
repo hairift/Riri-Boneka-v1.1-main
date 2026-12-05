@@ -1,17 +1,42 @@
-# Riri Boneka AI
+# Riri Boneka AI (ESP32-S3)
 
-Firmware boneka AI berbahasa Indonesia untuk ESP32-S3.
+Firmware boneka AI berbahasa Indonesia untuk ESP32-S3 karya **Muhammad Arif Triyana**
+(Universitas Catur Insan Cendekia, Cirebon).
 
 Riri dapat diajak bicara, menjawab pertanyaan tentang Universitas Catur Insan
-Cendekia, mencari informasi terbaru dari internet, memutar lagu, dan bereaksi
-saat bagian tubuhnya disentuh.
+Cendekia, mencari informasi terbaru dari internet, memutar lagu, menyajikan
+portal konfigurasi Wi-Fi Light/Dark, dan bereaksi lewat suara serta lampu RGB
+saat delapan titik sensor sentuh di tubuhnya disentuh.
 
-**Versi V1.1.**
+**Versi V1.1 (Basis Hulu v2.6.0).** Seluruh pembaruan arsitektur hulu terbaru
+(`xiaozhi-esp32` v2.6.0, MCP 2026, `esp-wifi-connect` 4.0.0 dengan pengaturan
+lanjutan, MQTT/UDP probe, dan OTA) telah diselaraskan tanpa menghilangkan satu
+pun kustomisasi Riri Boneka AI.
 
 ## Pratinjau Perangkat
 
 <div align="center">
-  <img src="docs/boneka_riri/Boneka%20Riri.png" width="380">
+  <img src="docs/boneka_riri/Boneka%20Riri.png" width="380" alt="Riri Boneka AI">
+</div>
+
+## Arsitektur Sistem MCP
+
+<div align="center">
+  <img src="docs/boneka_riri/riri-architecture.png" width="760" alt="Diagram Arsitektur MCP Riri Boneka AI">
+</div>
+
+## Portal Konfigurasi Wi-Fi (Mode Terang & Gelap)
+
+Saat masuk mode konfigurasi hotspot (`Riri-XXXX`), boneka menyajikan portal
+konfigurasi offline dengan logo Riri Boneka AI, tombol ganti tema Terang/Gelap,
+pilihan bahasa Indonesia/Inggris, serta tab **Lanjutan** (`esp-wifi-connect` 4.0.0).
+
+<div align="center">
+
+| Mode Terang (Light) | Mode Gelap (Dark) |
+|:---:|:---:|
+| <img src="docs/boneka_riri/portal-wifi-light.png" width="320" alt="Portal Wi-Fi Riri Mode Terang"> | <img src="docs/boneka_riri/portal-wifi-dark.png" width="320" alt="Portal Wi-Fi Riri Mode Gelap"> |
+
 </div>
 
 ## Perangkat Keras
@@ -60,14 +85,15 @@ Pembacaan baterai lewat ADC dimatikan karena `GPIO2` dipakai foil idung.
 
 ## Fitur Riri
 
-- Kata pemicu lokal **"hai hai"** untuk membangunkan AI.
-- Nama hotspot konfigurasi Wi-Fi adalah **Riri**.
-- Bahasa dibatasi ke **Indonesia** dan **Inggris** saja.
-- **RAG data kampus** UCIC, tersedia lokal di dalam firmware dan lewat server.
+- **Kata pemicu lokal** `"hai hai"` dengan rekaman audio respons bahasa Indonesia kustom.
+- **Hotspot konfigurasi Wi-Fi** bernama `Riri-XXXX` dengan portal Light/Dark kustom di `components/esp-wifi-connect/`.
+- **Bahasa dibatasi** ke **Indonesia (`id-ID`)** dan **Inggris (`en-US`)** saja.
+- **RAG data kampus UCIC**, tersedia lokal di dalam firmware dan lewat server. Nominal biaya kuliah yang fluktuatif diarahkan langsung ke PMB UCIC (`https://pmb.cic.ac.id` / WhatsApp `0812 1670 0519`).
 - **Pencarian web** untuk data terkini, tersedia lokal dan lewat server.
 - **Pemutar musik** yang mencari lagu lewat YouTube Data API.
-- **Sensor sentuh foil tembaga** pada delapan bagian tubuh.
+- **Sensor sentuh foil tembaga** pada delapan bagian tubuh dengan audio reaksi kustom (`main/assets/tambahan/`).
 - **Lampu indikator RGB** sebagai penanda status tanpa perlu layar.
+- **Penyesuaian buffer Wi-Fi & UDP LwIP** untuk streaming audio yang lebih stabil.
 
 ## Dokumentasi
 
@@ -80,18 +106,27 @@ Pembacaan baterai lewat ADC dimatikan karena `GPIO2` dipakai foil idung.
 | [Server Riri](docs/riri-server.md) | RAG kampus, pencarian web, dan musik di sisi server |
 | [Pemutar musik](docs/riri-music.md) | Alur pemutaran lagu dari server sampai pengeras suara |
 | [Data kampus dan pencarian web](docs/riri-rag.md) | Alat MCP, prioritas jawaban, dan aturan anti mengarang |
+| [Pembaruan OTA dan aktivasi](docs/ota.md) | Protokol pembaruan OTA dan aktivasi perangkat |
+| [Uji probe MQTT dan UDP](docs/mqtt-udp-probe.md) | Utilitas diagnostik jalur MQTT dan UDP |
 
 ## Ringkasan Cepat
 
 Membangun dan mengunggah firmware:
 
 ```powershell
-cd "D:\Riri-Boneka-V0.1\Riri-Boneka-v1.1-main"
-. "C:\Users\riana\esp-idf-v6.0.2\export.ps1"
+$env:IDF_TOOLS_PATH = "C:\Espressif"
+& "C:\Users\riana\esp-idf-v6.0.2\export.ps1"
+cd "D:\ESP_32_Project\Riri-Boneka-v1.1-main"
 idf.py set-target esp32s3
 idf.py build
-idf.py -p COM7 -b 460800 flash
-idf.py -p COM7 monitor
+idf.py -p COM7 -b 460800 flash monitor
+```
+
+Atau flash langsung berkas firmware gabungan (`.bin` tunggal) dari halaman
+**GitHub Releases**:
+
+```powershell
+python -m esptool --chip esp32s3 -p COM7 -b 460800 write_flash 0x0 riri-boneka-v1.1-esp32s3-merged.bin
 ```
 
 Menjalankan server Riri di komputer sendiri:
@@ -132,15 +167,21 @@ Proyek ini adalah **V1.1**. Baris berikut muncul paling awal di monitor:
 I main: Riri Boneka AI V1.1
 ```
 
-Angka `App version` yang muncul tepat sesudahnya adalah versi firmware hulu,
-bukan versi proyek ini, dan sengaja dibiarkan apa adanya. Angka itu dipakai
-server OTA untuk membandingkan versi, dan pembaruan berjalan otomatis saat
-boot. Menurunkannya membuat server menganggap ada versi yang lebih baru,
-sehingga seluruh kustomisasi di sini akan tertimpa firmware hulu.
+Angka `App version` (`2.6.0`) yang muncul tepat sesudahnya adalah versi basis
+firmware hulu dan sengaja dipertahankan agar server OTA tidak menimpa firmware
+kustom Riri dengan firmware hulu standar.
 
 ## Catatan Rilis
 
-Berkas di dalam `managed_components/` adalah dependensi pihak ketiga dan tidak
-perlu diubah untuk kustomisasi Riri.
+Berkas di dalam `managed_components/` adalah dependensi pihak ketiga. Portal
+konfigurasi Wi-Fi kustom ditempatkan di `components/esp-wifi-connect/` agar
+tetap aman saat komponen hulu diperbarui.
 
-Proyek asalnya berlisensi MIT, lihat [LICENSE](LICENSE).
+## Lisensi & Atribusi
+
+**Hak Cipta © 2026 Muhammad Arif Triyana (Universitas Catur Insan Cendekia, Cirebon).**
+
+Seluruh hak cipta atas modifikasi, perangkat keras, aset visual, audio reaksi,
+dan dokumentasi **Riri Boneka AI** dilindungi di bawah lisensi hak milik —
+**bukan perangkat lunak sumber terbuka**. Lihat [LICENSE](LICENSE) untuk ketentuan
+lengkap serta [NOTICE](NOTICE) untuk atribusi komponen pihak ketiga dan proyek hulu.

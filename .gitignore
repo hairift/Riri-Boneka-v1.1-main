@@ -1,5 +1,8 @@
 tmp/
-components/
+# Portal Wi-Fi kustom Riri Boneka adalah sumber proyek, bukan dependensi,
+# jadi harus ikut tersimpan di repositori.
+components/*
+!components/esp-wifi-connect/
 managed_components/
 build/
 build-*/

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+    <title>Konfigurasi Berhasil - Riri Boneka AI</title>
+    <meta charset="utf-8">
+    <meta name="description" content="Status keberhasilan konfigurasi jaringan Wi-Fi Riri Boneka AI.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <style>
+/* Hallmark · v2.0.0 · shape: app screen · theme: ucic-rose (custom) · posture: restrained */
+/* critique: Brand-consistent completion screen matching portal tokens and dark mode */
+        :root {
+            color-scheme: light dark;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --bg: #fbf3f6;
+            --surface: #fffbfc;
+            --border: #e2cad4;
+            --text: #21141e;
+            --text-muted: #5b4553;
+            --brand-rule: #1b3a70;
+            --success: #157f3d;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #170f16;
+                --surface: #231822;
+                --border: #483344;
+                --text: #faf1f5;
+                --text-muted: #ccb6c3;
+                --brand-rule: #6c92d4;
+                --success: #4ade80;
+            }
+        }
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #170f16;
+            --surface: #231822;
+            --border: #483344;
+            --text: #faf1f5;
+            --text-muted: #ccb6c3;
+            --brand-rule: #6c92d4;
+            --success: #4ade80;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            min-height: 100%;
+            overflow-x: clip;
+            margin: 0;
+            font-family: var(--font-sans);
+            color: var(--text);
+            background-color: var(--bg);
+        }
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100dvh;
+            padding: 24px;
+            gap: 16px;
+        }
+        .card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background-color: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--brand-rule);
+            border-radius: 16px;
+            padding: 32px 24px;
+            max-width: 380px;
+            width: 100%;
+        }
+        .brand-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            margin-bottom: 16px;
+        }
+        .checkmark {
+            width: 72px;
+            height: 72px;
+            margin-bottom: 16px;
+        }
+        .checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke: var(--success);
+            fill: none;
+            animation: stroke 0.55s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .checkmark__check {
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            stroke: var(--success);
+            animation: stroke 0.28s cubic-bezier(0.65, 0, 0.45, 1) 0.55s forwards;
+        }
+        @keyframes stroke { to { stroke-dashoffset: 0; } }
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 8px;
+        }
+        .sub {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        footer {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .checkmark__circle, .checkmark__check {
+                stroke-dashoffset: 0;
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="card">
+            <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABYCAMAAABGS8AGAAABgFBMVEX+/v74uMLyp7PvmKb5x8/75cz41Nn0srzRhZLukZ2WZ22yeYb82+GraHHpi5iOU1uyho3OeoqKSVOndHf36OuTWmT+89eqWmbRmKfPpq20lY7QuKp2R06th3qQaoXLlJXw1bzPqZTox6+UdZCYdXb3fGjFaXZUJCZMS29nKjJ4Z4fOi6RXZY1DFBb5gW/QxsYxSXMvNVq0pqlJWYV0WXTXw7GlTFt2d5l5OkJ1ZHbJcngWNmyuhqSRZF09DBCVhpKThKWwl6ypbYdQO1ZpS2ZTVXFzNzTGbILbtZt8U1jZ1NWDOETitpy6srNYRF1rGh0pPGWxUlONfqI/ERWBLC1bMTRBKUN4g5pMHiG+opRADhXBW2ltXoHEYlqCQjXljqb3oJ4aK1LJvsGhhFOrS2GQk6KZhHuBdl53dWttaFzBlX91HyExL08AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD++S6sAAAAgHRSTlP/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAO6JJuIAAAnkSURBVHja7Znnd+M2EsCNIhICCIJFFCmK6lpZku11r+u+vabn0nO53v7/zzcgKZkqXns3+ZD37sZ+Eony43BmMChaWfm//B6kUrEsw7C0GPq7UvktoJplGDnXmtwZVuVXUik1iuTJjS7/aHYFek+xKbp4k1ZWPhY7CzbmwR+Dzvq9B0wnDT4IbdGp3AWm1Lo/lxblLi7Ifa1L7wbPNqH3MoeFMh5F1LoNndsAmmSX6B7mMHKuwzl3qGUsI6dlFk2b5GTjHlwg13ye1CwUc19Mou7GMtm38PVz6wn3a/chGwiE+rym3xEZlAs/J1uTMZ3d+oJTbTSD1rhPdS/jHtx+xUAmXJnIqvRbBlANVHMcIRynhuCGGlG/YtGsiVERd5IrZgpWDjyAQh+qv7hl1ATnIq6BxGBXUTMqPKtLmxhOkoLNWz1YQSkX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" width="56" height="56" fetchpriority="high" alt="Logo Riri Boneka AI">
+            <svg class="checkmark" viewBox="0 0 52 52" aria-hidden="true">
+                <circle class="checkmark__circle" cx="26" cy="26" r="24" stroke-width="2.5"/>
+                <path class="checkmark__check" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M14.5 27.2l7.1 7.2 16.3-16.4"/>
+            </svg>
+            <h1 id="message">Konfigurasi berhasil!</h1>
+            <p class="sub" id="sub_message">Riri Boneka AI sedang menghubungkan ke jaringan Wi-Fi Anda.</p>
+        </section>
+        <footer>© 2026 Muhammad Arif Triyana | Riri Boneka AI</footer>
+    </main>
+    <script>
+        window.addEventListener('load', function() {
+            const params = new URLSearchParams(window.location.search);
+            const theme = params.get('theme') || localStorage.getItem('preferred_theme');
+            if (theme === 'light' || theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+            const lang = params.get('lang') || 'id-ID';
+            document.documentElement.lang = lang;
+            document.documentElement.dir = ['ar', 'fa', 'he'].includes(lang.split('-')[0]) ? 'rtl' : 'ltr';
+            const message = params.get('message') || 'Konfigurasi berhasil!';
+            document.title = message + ' - Riri Boneka AI';
+            document.getElementById('message').textContent = message;
+            if (lang !== 'id-ID') {
+                document.getElementById('sub_message').textContent = 'Riri Boneka AI is connecting to your Wi-Fi network.';
+            }
+            setTimeout(function() {
+                fetch('/exit', { method: 'POST' }).catch(err => console.error('Exit error:', err));
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
