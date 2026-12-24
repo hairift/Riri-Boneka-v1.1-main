@@ -61,6 +61,18 @@ pilihan bahasa Indonesia/Inggris, serta tab **Lanjutan** (`esp-wifi-connect` 4.0
 | Daya | Modul powerbank dengan penaik tegangan 5 V |
 | Pendingin | Kipas DC 5 V, tersambung langsung ke jalur 5 V |
 
+## Skema Rangkaian
+
+[![Skema rangkaian Riri Boneka AI dari Cirkit Designer](docs/boneka_riri/skema-rangkaian.png)](docs/boneka_riri/skema-rangkaian.png)
+
+[Buka skema Riri Boneka AI dalam ukuran penuh](docs/boneka_riri/skema-rangkaian.png?raw=true)
+
+Delapan jalur berwarna di bagian bawah gambar menghubungkan foil tembaga ke ESP32-S3. Dari kiri ke kanan, urutannya adalah kepala, hidung, perut, ekor, tangan kanan, tangan kiri, kaki kanan dan kaki kiri.
+
+> **Perbedaan dengan firmware v1.1.1**
+>
+> Gambar belum menampilkan OLED. Firmware memakai SDA di `GPIO10` dan SCL di `GPIO9`. Lihat [peta pin](#peta-pin) dan [konfigurasi papan](main/boards/bread-compact-wifi/config.h) untuk mencocokkan setiap sambungan.
+
 ## Peta Pin
 
 | Fungsi | GPIO |
@@ -76,7 +88,7 @@ pilihan bahasa Indonesia/Inggris, serta tab **Lanjutan** (`esp-wifi-connect` 4.0
 | LED RGB | `GPIO48` |
 | Tombol BOOT | `GPIO0` |
 | Foil kepala | `GPIO1` |
-| Foil idung | `GPIO2` |
+| Foil hidung | `GPIO2` |
 | Foil perut | `GPIO3` |
 | Foil ekor | `GPIO8` |
 | Foil tangan kanan | `GPIO11` |
@@ -84,11 +96,11 @@ pilihan bahasa Indonesia/Inggris, serta tab **Lanjutan** (`esp-wifi-connect` 4.0
 | Foil kaki kanan | `GPIO13` |
 | Foil kaki kiri | `GPIO14` |
 
-Foil idung memakai `GPIO2` dan bukan `GPIO5`, karena `GPIO5` sudah dipakai
+Foil hidung memakai `GPIO2` dan bukan `GPIO5`, karena `GPIO5` sudah dipakai
 sebagai jalur bit clock mikrofon INMP441. Satu pin hanya boleh punya satu
 fungsi; memindahkan foil ke `GPIO5` akan membuat mikrofon berhenti bekerja.
 
-Pembacaan baterai lewat ADC dimatikan karena `GPIO2` dipakai foil idung.
+Pembacaan baterai lewat ADC dimatikan karena `GPIO2` dipakai foil hidung.
 
 ## Fitur Riri
 
