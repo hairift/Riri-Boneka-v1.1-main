@@ -8,10 +8,17 @@ Cendekia, mencari informasi terbaru dari internet, memutar lagu, menyajikan
 portal konfigurasi Wi-Fi Light/Dark, dan bereaksi lewat suara serta lampu RGB
 saat delapan titik sensor sentuh di tubuhnya disentuh.
 
-**Versi V1.1 (Basis Hulu v2.6.0).** Seluruh pembaruan arsitektur hulu terbaru
-(`xiaozhi-esp32` v2.6.0, MCP 2026, `esp-wifi-connect` 4.0.0 dengan pengaturan
-lanjutan, MQTT/UDP probe, dan OTA) telah diselaraskan tanpa menghilangkan satu
-pun kustomisasi Riri Boneka AI.
+**[Unduh paket flash v1.1.1](https://github.com/hairift/Riri-Boneka-v1.1-main/releases/download/v1.1.1/riri-boneka-v1.1.1-esp32s3.zip)** · [Petunjuk pemasangan](#flash-esp32-s3)
+
+## Casing cetak 3D
+
+[Riri-Boneka-3D di GitHub](https://github.com/hairift/Riri-Boneka-3D) memuat model Blender, [komponen STL](https://github.com/hairift/Riri-Boneka-3D/tree/main/STL) dan [panduan bengkel](https://github.com/hairift/Riri-Boneka-3D/blob/main/docs/Panduan.md). Kotak elektronik berukuran 160 × 122 × 54 mm. Cocokkan posisi konektor USB dan mikrofon dengan perangkat yang akan dipasang di dalam boneka.
+
+| Rakitan casing | Penempatan komponen |
+|:---:|:---:|
+| ![Casing Riri terpasang](docs/boneka_riri/rakitan.png) | ![Bagian dalam casing Riri](docs/boneka_riri/interior.png) |
+
+Sebelum mencetak bodi dan tutup, gunakan [sampel uji](https://github.com/hairift/Riri-Boneka-3D/tree/main/STL/Uji) untuk memeriksa bukaan USB, panel, indikator dan foil sentuh. Ikuti [peta pin](#peta-pin) saat menyambungkan delapan sensor.
 
 ## Pratinjau Perangkat
 
@@ -116,17 +123,24 @@ Membangun dan mengunggah firmware:
 ```powershell
 $env:IDF_TOOLS_PATH = "C:\Espressif"
 & "C:\Users\riana\esp-idf-v6.0.2\export.ps1"
-cd "D:\ESP_32_Project\Riri-Boneka-v1.1-main"
+cd "D:\Riri-Boneka-V0.1\Riri-Boneka-v1.1-main"
 idf.py set-target esp32s3
 idf.py build
 idf.py -p COM7 -b 460800 flash monitor
 ```
 
-Atau flash langsung berkas firmware gabungan (`.bin` tunggal) dari halaman
-**GitHub Releases**:
+### Flash ESP32-S3
+
+Untuk ESP32-S3 dengan flash **16 MB** dan PSRAM **8 MB**, ekstrak [paket Riri Boneka AI](https://github.com/hairift/Riri-Boneka-v1.1-main/releases/download/v1.1.1/riri-boneka-v1.1.1-esp32s3.zip). Jalankan dari folder hasil ekstraksi di terminal ESP-IDF 6.0.2. Ganti `COM3` dengan port perangkat. Skrip memeriksa SHA-256 sebelum menulis lima bagian firmware dan melewati partisi NVS.
 
 ```powershell
-python -m esptool --chip esp32s3 -p COM7 -b 460800 write_flash 0x0 riri-boneka-v1.1-esp32s3-merged.bin
+.\flash.ps1 -Port COM3
+```
+
+Untuk pemasangan bersih, [berkas gabungan](https://github.com/hairift/Riri-Boneka-v1.1-main/releases/download/v1.1.1/riri-boneka-v1.1.1-esp32s3-merged.bin) ditulis mulai **0x0**. Cara ini menimpa NVS termasuk pengaturan Wi-Fi. Simpan konfigurasi terlebih dahulu.
+
+```powershell
+python -m esptool --chip esp32s3 -p COM3 -b 460800 write-flash 0x0 riri-boneka-v1.1.1-esp32s3-merged.bin
 ```
 
 Menjalankan server Riri di komputer sendiri:
@@ -167,9 +181,7 @@ Proyek ini adalah **V1.1**. Baris berikut muncul paling awal di monitor:
 I main: Riri Boneka AI V1.1
 ```
 
-Angka `App version` (`2.6.0`) yang muncul tepat sesudahnya adalah versi basis
-firmware hulu dan sengaja dipertahankan agar server OTA tidak menimpa firmware
-kustom Riri dengan firmware hulu standar.
+Tag paket **v1.1.1** membedakan rilis GitHub. Monitor tetap menampilkan V1.1 dan `App version` 2.6.0 untuk kompatibilitas OTA.
 
 ## Catatan Rilis
 
